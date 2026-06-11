@@ -135,8 +135,10 @@ export function midiToPitchClass(midiNote) {
 
 /**
  * Convert pitch class set to binary representation
- * Binary representation: 12-bit number, LSB = C, bit 1 = C#, etc.
- * Example: C major triad (C, E, G) = bits 0,4,7 set = 0b100010010001 = 2193
+ * Binary representation (strict MSB-first, suite-wide convention — see
+ * music-suite CONVENTIONS.md): pitch class 0 (C) is the LEFTMOST / most
+ * significant bit of the 12-bit numeral.
+ * Example: C major triad (C, E, G) = 0b100010010000 = 2192
  *
  * @param {Set<number>|Array<number>} pcs - Pitch class set
  * @returns {number} Binary representation (0-4095)
@@ -145,7 +147,7 @@ export function pcsToBinary(pcs) {
   let binary = 0;
   const pcsArray = Array.isArray(pcs) ? pcs : Array.from(pcs);
   for (const pc of pcsArray) {
-    binary |= (1 << pc);
+    binary |= (1 << (11 - pc));
   }
   return binary;
 }
@@ -158,7 +160,7 @@ export function pcsToBinary(pcs) {
 export function binaryToPcs(binary) {
   const pcs = new Set();
   for (let pc = 0; pc < 12; pc++) {
-    if (binary & (1 << pc)) {
+    if (binary & (1 << (11 - pc))) {
       pcs.add(pc);
     }
   }
