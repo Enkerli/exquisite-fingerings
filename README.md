@@ -1,5 +1,10 @@
 # Exquisite Fingerings
 
+> **Status, December 2026: this repository is a predecessor.** Exquisite Fingerings moved into
+> [music-suite](https://github.com/Enkerli/music-suite/tree/main/apps/exquisite-fingerings)
+> (`apps/exquisite-fingerings`), where it is still developed. The current build is at
+> <https://enkerli.github.io/music-suite/apps/exquisite/>. This repository stays as it was in June 2026.
+
 An interactive web application for exploring fingerings on the Intuitive Instruments Exquis controller.
 
 ## Features
